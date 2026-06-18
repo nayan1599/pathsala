@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modals — পাঠশালা</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --ink:       #1c1610;
+      --parchment: #f5f0e8;
+      --cream:     #fdf9f2;
+      --rust:      #b84a2e;
+      --rust-dk:   #8f3621;
+      --gold:      #c9963a;
+      --sage:      #4a6741;
+      --muted:     #7a6f60;
+      --border:    #e2dbd0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: #e8e0d4;
+      display: flex;
+      gap: 24px;
+      padding: 40px 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* ══════════════════════════════
+       SHARED MODAL STYLES
+    ══════════════════════════════ */
+    .ps-modal-backdrop {
+      /* In real Vue: background: rgba(28,22,16,.6); position:fixed; inset:0; z-index:1050; */
+    }
+
+    .ps-modal .modal-dialog {
+      max-width: 480px;
+    }
+
+    .ps-modal .modal-content {
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(28,22,16,.22);
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* ── Modal Header ── */
+    .ps-modal .modal-header {
+      background: var(--ink);
+      border-bottom: none;
+      padding: 22px 24px 20px;
+      position: relative;
+      display: block;
+      text-align: center;
+    }
+
+    .ps-modal .modal-header .modal-eyebrow {
+      display: inline-block;
+      background: rgba(201,150,58,.15);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(201,150,58,.25);
+      margin-bottom: 10px;
+    }
+
+    .ps-modal .modal-header h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .ps-modal .modal-header .modal-subtitle {
+      font-size: 13.5px;
+      color: #9e9080;
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    .ps-modal .modal-header .modal-subtitle strong {
+      color: #d4c9b8;
+    }
+
+    /* Close button inside dark header */
+    .ps-modal .btn-ps-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.08);
+      color: #a09080;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      line-height: 1;
+    }
+    .ps-modal .btn-ps-close:hover {
+      background: rgba(255,255,255,.16);
+      color: #fff;
+    }
+
+    /* ── Book card inside modal ── */
+    .ps-modal .modal-body {
+      background: var(--cream);
+      padding: 24px;
+    }
+
+    .ps-modal .modal-book-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      gap: 0;
+    }
+
+    .ps-modal .book-cover-col {
+      width: 110px;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #b84a2e, #7a2e1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      position: relative;
+    }
+    .ps-modal .book-cover-col::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(0,0,0,.25), transparent);
+    }
+    .ps-modal .book-cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.35;
+      text-shadow: 0 1px 4px rgba(0,0,0,.4);
+    }
+
+    /* for dynamic img version */
+    .ps-modal .book-cover-col.has-img {
+      background: var(--parchment);
+      padding: 0;
+    }
+    .ps-modal .book-cover-col.has-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ps-modal .book-info-col {
+      flex: 1;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ps-modal .book-genre-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+
+    .ps-modal .book-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .ps-modal .book-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .ps-modal .book-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--rust);
+      line-height: 1;
+    }
+    .ps-modal .book-price del {
+      font-size: 13px;
+      color: #bbb;
+      font-weight: 400;
+      margin-left: 8px;
+    }
+    .ps-modal .price-discount {
+      display: inline-block;
+      background: var(--rust);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ── Upgrade highlight banner ── */
+    .ps-modal .upgrade-banner {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .ps-modal .upgrade-banner i {
+      font-size: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .ps-modal .upgrade-banner strong { color: var(--ink); }
+
+    /* ── Modal footer / action area ── */
+    .ps-modal .modal-actions {
+      padding: 16px 24px 20px;
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .ps-modal .btn-ps-primary {
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background .2s, transform .15s;
+    }
+    .ps-modal .btn-ps-primary:hover {
+      background: var(--rust-dk);
+      transform: translateY(-1px);
+    }
+
+    .ps-modal .btn-ps-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .2s;
+    }
+    .ps-modal .btn-ps-secondary:hover {
+      border-color: var(--muted);
+      color: var(--ink);
+    }
+
+    .ps-modal .btn-ps-danger {
+      background: transparent;
+      color: #c0392b;
+      border: 1.5px solid rgba(192,57,43,.3);
+      border-radius: 7px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .2s;
+    }
+    .ps-modal .btn-ps-danger:hover {
+      background: rgba(192,57,43,.06);
+      border-color: #c0392b;
+    }
+
+    .ps-modal .action-divider {
+      font-size: 12px;
+      color: var(--border);
+    }
+
+    /* ── Features list ── */
+    .ps-modal .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ps-modal .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ps-modal .feature-list li i {
+      color: var(--sage);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ── Demo buttons ── */
+    .demo-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Hind Siliguri', sans-serif;
+      transition: background .2s;
+    }
+    .demo-btn:hover { background: var(--rust); }
+    .demo-label {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Demo triggers -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+  <button class="demo-btn" onclick="document.getElementById('upsellModal').classList.add('show','d-block')">
+    Upsell Modal দেখুন
+  </button>
+  <div class="demo-label">Upsell Modal</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+  <button class="demo-btn" onclick="document.getElementById('removeSellModal').classList.add('show','d-block')">
+    Remove Sell Modal দেখুন
+  </button>
+  <div class="demo-label">Remove Sell Modal</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     UPSELL MODAL
+     Vue: v-if="custom_modal=='upsell'"
+══════════════════════════════════════ -->
+<div id="upsellModal"
+     class="modal fade ps-modal"
+     tabindex="-1"
+     style="background: rgba(28,22,16,.6);"
+     onclick="if(event.target===this) this.classList.remove('show','d-block')">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <button class="btn-ps-close" onclick="document.getElementById('upsellModal').classList.remove('show','d-block')">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="modal-eyebrow">⭐ আরও ভালো বিকল্প</div>
+        <h4>আপগ্রেড করুন, সেরাটি নিন!</h4>
+        <p class="modal-subtitle">
+          <strong>{{ from_up_cross_sale_item.name }}</strong>
+          এর পরিবর্তে এই উন্নত সংস্করণটি নিতে পারেন
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+
+        <!-- Upgrade note -->
+        <div class="upgrade-banner">
+          <i class="bi bi-arrow-up-circle-fill"></i>
+          <span>আপনি যা বেছেছিলেন তার চেয়ে <strong>আরও উন্নত মানের</strong> বই পাচ্ছেন একই বাজেটে</span>
+        </div>
+
+        <!-- Book card -->
+        <div class="modal-book-card">
+          <!-- Static cover (Vue এ :src দিয়ে img রিপ্লেস করুন) -->
+          <div class="book-cover-col">
+            <div class="book-cover-title">{{ up_sale_item.name }}</div>
+          </div>
+          <div class="book-info-col">
+            <div>
+              <div class="book-genre-tag"><i class="bi bi-tag-fill me-1"></i>হার্ডকভার সংস্করণ</div>
+              <div class="book-name">{{ up_sale_item.name }}</div>
+              <div class="book-desc">{{ up_sale_item.short_description }}</div>
+              <ul class="feature-list">
+                <li><i class="bi bi-check-circle-fill"></i> উন্নত মানের কাগজ ও বাঁধাই</li>
+                <li><i class="bi bi-check-circle-fill"></i> দীর্ঘস্থায়ী হার্ডকভার</li>
+                <li><i class="bi bi-check-circle-fill"></i> গিফট প্যাকেজিং উপযুক্ত</li>
+              </ul>
+            </div>
+            <div>
+              <div class="book-price">
+                ৳{{ up_sale_item.price }}
+                <del>৳৪৫০</del>
+                <span class="price-discount">১৫% ছাড়</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button class="btn-ps-secondary"
+                onclick="document.getElementById('upsellModal').classList.remove('show','d-block')">
+          <!-- @click="closeCustomModal('upsell')" -->
+          <i class="bi bi-x"></i> না, আগেরটাই রাখুন
+        </button>
+        <button class="btn-ps-primary"
+                onclick="document.getElementById('upsellModal').classList.remove('show','d-block')">
+          <!-- @click="upSaleCart(up_sale_item.id, from_up_cross_sale_item.index_key)" -->
+          <i class="bi bi-bag-plus-fill"></i> হ্যাঁ, আপগ্রেড করুন
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     REMOVE SELL MODAL
+     Vue: v-if="custom_modal=='remove_sell'"
+══════════════════════════════════════ -->
+<div id="removeSellModal"
+     class="modal fade ps-modal"
+     tabindex="-1"
+     style="background: rgba(28,22,16,.6);"
+     onclick="if(event.target===this) this.classList.remove('show','d-block')">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <button class="btn-ps-close" onclick="document.getElementById('removeSellModal').classList.remove('show','d-block')">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="modal-eyebrow">🔄 বিকল্প বিবেচনা করুন</div>
+        <h4>সরিয়ে দেওয়ার আগে একবার দেখুন</h4>
+        <p class="modal-subtitle">
+          <strong>{{ from_up_cross_sale_item.name }}</strong>
+          মুছে দেওয়ার পরিবর্তে এই বিকল্পটি নিতে পারেন
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+
+        <!-- Swap note -->
+        <div class="upgrade-banner">
+          <i class="bi bi-arrow-left-right"></i>
+          <span>পুরোপুরি বাদ না দিয়ে <strong>পরিবর্তন</strong> করে নিন — ভালো বিকল্প পাচ্ছেন</span>
+        </div>
+
+        <!-- Book card -->
+        <div class="modal-book-card">
+          <div class="book-cover-col" style="background: linear-gradient(160deg,#4a6741,#274024);">
+            <div class="book-cover-title">{{ remove_sale_item.name }}</div>
+          </div>
+          <div class="book-info-col">
+            <div>
+              <div class="book-genre-tag"><i class="bi bi-tag-fill me-1"></i>বিকল্প বই</div>
+              <div class="book-name">{{ remove_sale_item.name }}</div>
+              <div class="book-desc">{{ remove_sale_item.short_description }}</div>
+              <ul class="feature-list">
+                <li><i class="bi bi-check-circle-fill"></i> আসল বই নিশ্চিত গ্যারান্টি</li>
+                <li><i class="bi bi-check-circle-fill"></i> একই দিন ডেলিভারি (ঢাকায়)</li>
+                <li><i class="bi bi-check-circle-fill"></i> ৭ দিনের রিটার্ন সুবিধা</li>
+              </ul>
+            </div>
+            <div class="book-price">৳{{ remove_sale_item.price }}</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Actions — 3 options -->
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="btn-ps-danger"
+                onclick="document.getElementById('removeSellModal').classList.remove('show','d-block')">
+          <!-- @click="removeCartItem(remove_sale_item.index_key)" -->
+          <i class="bi bi-trash3"></i> কার্ট থেকে বাদ দিন
+        </button>
+        <div class="d-flex gap-2 flex-wrap justify-content-end">
+          <button class="btn-ps-secondary"
+                  onclick="document.getElementById('removeSellModal').classList.remove('show','d-block')">
+            <!-- @click="closeCustomModal('remove_sell')" -->
+            <i class="bi bi-x"></i> বাতিল
+          </button>
+          <button class="btn-ps-primary"
+                  onclick="document.getElementById('removeSellModal').classList.remove('show','d-block')">
+            <!-- @click="upSaleCart(remove_sale_item.id, remove_sale_item.index_key)" -->
+            <i class="bi bi-arrow-left-right"></i> পরিবর্তন করুন
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

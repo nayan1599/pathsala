@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>পাঠশালা — বইয়ের দুনিয়া</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --ink:       #1c1610;
+      --parchment: #f5f0e8;
+      --cream:     #fdf9f2;
+      --rust:      #b84a2e;
+      --rust-dk:   #8f3621;
+      --gold:      #c9963a;
+      --sage:      #4a6741;
+      --muted:     #7a6f60;
+      --border:    #e2dbd0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      background: var(--ink);
+      color: #b0a898;
+      font-size: 12.5px;
+      padding: 6px 0;
+      letter-spacing: 0.01em;
+    }
+    .topbar a { color: #d4c9b8; text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+    .topbar .divider { opacity: 0.3; margin: 0 10px; }
+
+    /* ── Navbar ── */
+    .site-nav {
+      background: var(--parchment);
+      border-bottom: 1.5px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(28,22,16,0.07);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .logo span { color: var(--rust); }
+    .logo-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .search-bar {
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      transition: border-color 0.2s;
+    }
+    .search-bar:focus-within { border-color: var(--rust); }
+    .search-bar select {
+      border: none;
+      border-right: 1.5px solid var(--border);
+      background: var(--parchment);
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      outline: none;
+      font-family: inherit;
+      min-width: 120px;
+      cursor: pointer;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+      background: transparent;
+    }
+    .search-bar button {
+      background: var(--rust);
+      border: none;
+      color: #fff;
+      padding: 0 18px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .search-bar button:hover { background: var(--rust-dk); }
+
+    .nav-icon-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+      font-family: inherit;
+      position: relative;
+    }
+    .nav-icon-btn i { font-size: 22px; }
+    .nav-icon-btn:hover { background: rgba(184,74,46,0.08); color: var(--rust); }
+    .cart-badge {
+      position: absolute;
+      top: 2px; right: 6px;
+      background: var(--rust);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 99px;
+      padding: 1px 5px;
+      min-width: 16px;
+      text-align: center;
+      line-height: 14px;
+    }
+
+    /* ── Mega Menu Nav ── */
+    .cat-nav {
+      background: var(--ink);
+      padding: 0;
+      position: relative;
+      z-index: 200;
+    }
+    .cat-nav .cat-list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: visible;
+    }
+    .cat-nav .cat-list > li {
+      position: relative;
+    }
+    .cat-nav .cat-list > li > a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
+      color: #c0b8a8;
+      text-decoration: none;
+      font-size: 13.5px;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .cat-nav .cat-list > li > a:hover,
+    .cat-nav .cat-list > li.active > a,
+    .cat-nav .cat-list > li:hover > a {
+      color: #fff;
+      border-bottom-color: var(--gold);
+    }
+    .cat-nav .cat-list > li > a i { font-size: 15px; }
+    .cat-nav .cat-list > li > a .mm-arrow {
+      font-size: 11px;
+      margin-left: 2px;
+      opacity: 0.6;
+      transition: transform 0.2s;
+    }
+    .cat-nav .cat-list > li:hover > a .mm-arrow {
+      transform: rotate(180deg);
+    }
+    .cat-all-btn {
+      background: var(--rust) !important;
+      color: #fff !important;
+      border-bottom-color: transparent !important;
+    }
+    .cat-all-btn:hover { background: var(--rust-dk) !important; }
+
+    /* ── Mega Menu Panel ── */
+    .mega-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--rust);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 16px 48px rgba(28,22,16,0.18);
+      z-index: 300;
+      min-width: 600px;
+      padding: 24px;
+      animation: mmFadeIn 0.18s ease;
+    }
+    .mega-menu.mm-wide { min-width: 820px; }
+    .mega-menu.mm-right { left: auto; right: 0; }
+    .mega-menu.mm-center { left: 50%; transform: translateX(-50%); }
+
+    @keyframes mmFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .cat-nav .cat-list > li:hover .mega-menu { display: block; }
+
+    .mm-col-head {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mm-col-head i { font-size: 15px; }
+
+    .mm-links { list-style: none; padding: 0; margin: 0; }
+    .mm-links li { margin-bottom: 2px; }
+    .mm-links li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .mm-links li a:hover { background: var(--parchment); color: var(--rust); }
+    .mm-links li a .mm-count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--parchment);
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .mm-links li a i { font-size: 14px; color: var(--muted); flex-shrink: 0; }
+    .mm-links li a:hover i { color: var(--rust); }
+
+    .mm-divider { width: 1px; background: var(--border); margin: 0 4px; }
+
+    .mm-featured {
+      background: var(--parchment);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .mm-featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .mm-book-thumb {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.12s;
+      margin-bottom: 6px;
+    }
+    .mm-book-thumb:hover { background: rgba(184,74,46,0.06); }
+    .mm-book-cover {
+      width: 36px;
+      height: 50px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 4px;
+    }
+    .mm-book-cover span {
+      font-size: 8px;
+      color: #fff;
+      text-align: center;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .mm-book-info .mm-book-name { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .mm-book-info .mm-book-author { font-size: 11px; color: var(--muted); }
+    .mm-book-info .mm-book-price { font-size: 12px; font-weight: 700; color: var(--rust); margin-top: 2px; }
+
+    .mm-banner {
+      background: var(--ink);
+      border-radius: 8px;
+      padding: 16px;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .mm-banner .mm-off { font-size: 36px; font-weight: 800; color: var(--gold); line-height: 1; }
+    .mm-banner .mm-off-label { font-size: 13px; color: #c0b8a8; margin-bottom: 10px; }
+    .mm-banner .mm-btn {
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* all-cats sidebar mega menu */
+    .mega-all {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--rust);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 16px 48px rgba(28,22,16,0.18);
+      z-index: 300;
+      width: 680px;
+      padding: 0;
+      animation: mmFadeIn 0.18s ease;
+    }
+    .cat-nav .cat-list > li:hover .mega-all { display: flex; }
+
+    .mega-all-sidebar {
+      width: 200px;
+      background: var(--parchment);
+      border-right: 1px solid var(--border);
+      border-radius: 0 0 0 10px;
+      padding: 12px 0;
+      flex-shrink: 0;
+    }
+    .mega-all-sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.12s, color 0.12s;
+      border-left: 3px solid transparent;
+    }
+    .mega-all-sidebar a:hover,
+    .mega-all-sidebar a.active {
+      background: #fff;
+      color: var(--rust);
+      border-left-color: var(--rust);
+    }
+    .mega-all-sidebar a i { font-size: 16px; color: var(--muted); }
+    .mega-all-sidebar a:hover i { color: var(--rust); }
+
+    .mega-all-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .mega-menu, .mega-all { min-width: unset; width: 100vw; left: 0; border-radius: 0; }
+    }
+
+    /* ── Hero ── */
+    .hero-section {
+      background: var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect width='400' height='500' fill='%23241c14'/%3E%3Crect x='30' y='40' width='60' height='90' rx='4' fill='%23b84a2e' opacity='.7'/%3E%3Crect x='100' y='20' width='55' height='110' rx='4' fill='%23c9963a' opacity='.5'/%3E%3Crect x='165' y='55' width='50' height='80' rx='4' fill='%234a6741' opacity='.6'/%3E%3Crect x='225' y='30' width='65' height='100' rx='4' fill='%23b84a2e' opacity='.4'/%3E%3Crect x='300' y='50' width='55' height='85' rx='4' fill='%23c9963a' opacity='.35'/%3E%3Crect x='30' y='160' width='58' height='88' rx='4' fill='%234a6741' opacity='.5'/%3E%3Crect x='98' y='150' width='62' height='95' rx='4' fill='%23b84a2e' opacity='.55'/%3E%3Crect x='170' y='162' width='48' height='82' rx='4' fill='%23c9963a' opacity='.45'/%3E%3Crect x='228' y='148' width='60' height='98' rx='4' fill='%234a6741' opacity='.4'/%3E%3Crect x='298' y='155' width='55' height='90' rx='4' fill='%23b84a2e' opacity='.3'/%3E%3Crect x='30' y='280' width='55' height='85' rx='4' fill='%23c9963a' opacity='.4'/%3E%3Crect x='95' y='268' width='62' height='95' rx='4' fill='%234a6741' opacity='.5'/%3E%3Crect x='167' y='278' width='50' height='88' rx='4' fill='%23b84a2e' opacity='.45'/%3E%3Crect x='227' y='265' width='60' height='98' rx='4' fill='%23c9963a' opacity='.35'/%3E%3Crect x='297' y='272' width='55' height='90' rx='4' fill='%234a6741' opacity='.3'/%3E%3C/svg%3E") center/cover no-repeat;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding: 72px 0 64px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(201,150,58,0.15);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 4px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      border: 1px solid rgba(201,150,58,0.3);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-desc {
+      color: #9e9080;
+      font-size: 16px;
+      max-width: 420px;
+      margin-bottom: 28px;
+      line-height: 1.75;
+    }
+    .btn-rust {
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+    .btn-rust:hover { background: var(--rust-dk); color: #fff; transform: translateY(-1px); }
+    .btn-outline-parchment {
+      background: transparent;
+      color: #d4c9b8;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-outline-parchment:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .hero-stat-label { font-size: 12px; color: #7a6f60; margin-top: 1px; }
+
+    /* ── Promo strip ── */
+    .promo-strip {
+      background: var(--parchment);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .promo-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .promo-item i { font-size: 22px; color: var(--rust); flex-shrink: 0; }
+    .promo-item strong { font-weight: 600; color: var(--ink); display: block; font-size: 14px; }
+    .promo-divider { width: 1px; height: 32px; background: var(--border); }
+
+    /* ── Section headings ── */
+    .section-head { margin-bottom: 28px; }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .section-link {
+      font-size: 13.5px;
+      color: var(--rust);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .section-link:hover { color: var(--rust-dk); }
+
+    /* ── Book card ── */
+    .book-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card:hover {
+      box-shadow: 0 8px 28px rgba(28,22,16,0.12);
+      transform: translateY(-3px);
+    }
+    .book-cover {
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      position: relative;
+      background: var(--parchment);
+    }
+    .book-cover-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .book-spine {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px 16px;
+      position: relative;
+    }
+    .book-title-on-cover {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.3;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .book-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: var(--rust);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    .book-badge.new { background: var(--sage); }
+    .book-badge.sale { background: var(--gold); color: var(--ink); }
+    .book-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-genre {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .book-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+    .book-author {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .book-rating { color: var(--gold); font-size: 12px; margin-bottom: 10px; }
+    .book-rating span { color: var(--muted); font-size: 11px; }
+    .book-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--rust);
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+    .book-price del { font-size: 13px; color: #aaa; font-weight: 400; margin-left: 6px; }
+    .btn-add-cart {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 0;
+      width: 100%;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .btn-add-cart:hover { background: var(--rust); }
+
+    /* ── Category cards ── */
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: var(--ink);
+    }
+    .cat-card:hover {
+      border-color: var(--rust);
+      color: var(--rust);
+      box-shadow: 0 4px 16px rgba(184,74,46,0.1);
+      transform: translateY(-2px);
+    }
+    .cat-card i { font-size: 28px; margin-bottom: 8px; display: block; }
+    .cat-card .cat-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+    .cat-card .cat-count { font-size: 12px; color: var(--muted); }
+
+    /* ── Offer banner ── */
+    .offer-banner {
+      background: linear-gradient(135deg, var(--ink) 0%, #2d2318 60%, #3d2a1a 100%);
+      border-radius: 12px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+    .offer-banner::before {
+      content: '📚';
+      font-size: 120px;
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-15deg);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .offer-tag {
+      display: inline-block;
+      background: var(--rust);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .offer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .offer-title em { color: var(--gold); font-style: italic; }
+    .offer-desc { color: #8a8070; font-size: 14px; margin-bottom: 20px; }
+    .offer-timer {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .timer-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 8px 14px;
+      text-align: center;
+    }
+    .timer-num { font-size: 24px; font-weight: 700; line-height: 1; }
+    .timer-label { font-size: 10px; color: #7a6f60; margin-top: 3px; letter-spacing: 0.08em; }
+
+    /* ── Newsletter ── */
+    .newsletter-section {
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+      padding: 64px 0;
+    }
+    .newsletter-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,74,46,0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .newsletter-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,150,58,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .newsletter-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .newsletter-visual {
+      flex-shrink: 0;
+      width: 180px;
+      display: none;
+    }
+    .nv-stack {
+      position: relative;
+      height: 170px;
+    }
+    .nv-card {
+      position: absolute;
+      width: 90px;
+      height: 130px;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px 8px;
+    }
+    .nv-card span {
+      font-family: 'Playfair Display', serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.3;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+    .nv-card.nv-1 { background: linear-gradient(160deg,#b84a2e,#7a2e1a); left: 0; top: 30px; transform: rotate(-9deg); z-index: 1; }
+    .nv-card.nv-2 { background: linear-gradient(160deg,#c9963a,#7a5a1a); left: 45px; top: 6px; transform: rotate(4deg); z-index: 2; }
+    .nv-card.nv-3 { background: linear-gradient(160deg,#4a6741,#274024); left: 90px; top: 24px; transform: rotate(12deg); z-index: 1; }
+
+    .newsletter-content { flex: 1; min-width: 0; }
+    .nl-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,150,58,0.15);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 99px;
+      border: 1px solid rgba(201,150,58,0.3);
+      margin-bottom: 16px;
+    }
+    .newsletter-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .newsletter-content h3 em { color: var(--gold); font-style: italic; }
+    .newsletter-content > p {
+      color: #9e9080;
+      font-size: 14.5px;
+      margin-bottom: 22px;
+      max-width: 440px;
+      line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+      margin-bottom: 14px;
+    }
+    .nl-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .nl-input-wrap i {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+    .newsletter-form input {
+      width: 100%;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 12px 14px 12px 38px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .newsletter-form input::placeholder { color: #6a6050; }
+    .newsletter-form input:focus { border-color: var(--gold); background: rgba(255,255,255,0.09); }
+    .newsletter-form button {
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .newsletter-form button:hover { background: var(--rust-dk); transform: translateY(-1px); }
+
+    .nl-trust-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .nl-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #8a8070;
+    }
+    .nl-trust-item i { color: var(--sage); font-size: 14px; }
+
+    .nl-avatars {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nl-avatar-stack { display: flex; }
+    .nl-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nl-avatar:first-child { margin-left: 0; }
+    .nl-avatar.av-1 { background: #b84a2e; }
+    .nl-avatar.av-2 { background: #4a6741; }
+    .nl-avatar.av-3 { background: #c9963a; color: #1c1610; }
+    .nl-avatar.av-4 { background: #5c2d6e; }
+    .nl-subscriber-text { font-size: 12.5px; color: #8a8070; }
+    .nl-subscriber-text strong { color: #d4c9b8; }
+
+    @media (max-width: 768px) {
+      .newsletter-visual { display: none; }
+      .newsletter-grid { gap: 0; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-content h3 { font-size: 22px; }
+    }
+    @media (min-width: 769px) {
+      .newsletter-visual { display: block; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--ink);
+      color: #7a6f60;
+      padding: 48px 0 24px;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #fff;
+      font-weight: 700;
+    }
+    footer .footer-logo span { color: var(--rust); }
+    footer p { font-size: 13.5px; line-height: 1.75; margin-top: 10px; }
+    footer h6 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d4c9b8;
+      margin-bottom: 14px;
+    }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: 8px; }
+    footer ul li a { color: #7a6f60; text-decoration: none; font-size: 13.5px; transition: color 0.15s; }
+    footer ul li a:hover { color: #d4c9b8; }
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      color: #7a6f60;
+      text-decoration: none;
+      font-size: 16px;
+      margin-right: 6px;
+      transition: all 0.2s;
+    }
+    .footer-social a:hover { border-color: var(--rust); color: var(--rust); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 20px;
+      margin-top: 36px;
+      font-size: 12.5px;
+    }
+
+    /* ── Helpers ── */
+    section { padding: 52px 0; }
+
+    /* book cover colors */
+    .bc-rust   { background: linear-gradient(160deg,#b84a2e,#7a2e1a); }
+    .bc-gold   { background: linear-gradient(160deg,#b8862e,#7a5a1a); }
+    .bc-sage   { background: linear-gradient(160deg,#3d6138,#274024); }
+    .bc-navy   { background: linear-gradient(160deg,#1e3a5f,#0d1f35); }
+    .bc-plum   { background: linear-gradient(160deg,#5c2d6e,#33184a); }
+    .bc-teal   { background: linear-gradient(160deg,#1e6060,#0d3636); }
+    .bc-brown  { background: linear-gradient(160deg,#6b3e26,#3d2010); }
+    .bc-slate  { background: linear-gradient(160deg,#3c4a5a,#1e2830); }
+
+    @media (max-width: 768px) {
+      .hero-stats { gap: 20px; }
+      .hero-stat-num { font-size: 20px; }
+      .promo-divider { display: none; }
+      .newsletter-form { flex-direction: column; }
+      .offer-banner { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span>
+      <i class="bi bi-telephone-fill me-1"></i> 01700-000000
+      <span class="divider">|</span>
+      <i class="bi bi-envelope-fill me-1"></i> info@pathshala.com.bd
+    </span>
+    <span class="d-flex gap-3">
+      <a href="#">অর্ডার ট্র্যাক করুন</a>
+      <a href="#">আমাদের শাখাসমূহ</a>
+      <a href="#">লেখক প্রোফাইল</a>
+      <a href="#" style="color: var(--gold);">লগইন / সাইনআপ</a>
+    </span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-auto">
+        <a href="#" class="logo">
+          পাঠ<span>শালা</span>
+          <span class="logo-sub">বইয়ের দুনিয়া</span>
+        </a>
+      </div>
+      <div class="col">
+        <div class="search-bar">
+          <select aria-label="ক্যাটেগরি">
+            <option>সব বই</option>
+            <option>উপন্যাস</option>
+            <option>কবিতা</option>
+            <option>শিশু সাহিত্য</option>
+            <option>ইসলামিক</option>
+            <option>বিজ্ঞান</option>
+            <option>আত্মজীবনী</option>
+          </select>
+          <input type="text" placeholder="বই বা লেখকের নাম লিখুন..." aria-label="বই খুঁজুন">
+          <button aria-label="খুঁজুন"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+      <div class="col-auto d-flex align-items-center gap-1">
+        <button class="nav-icon-btn" aria-label="ইচ্ছেতালিকা">
+          <i class="bi bi-heart"></i>
+          <span>ইচ্ছেতালিকা</span>
+          <span class="cart-badge">4</span>
+        </button>
+        <button class="nav-icon-btn" aria-label="কার্ট">
+          <i class="bi bi-bag"></i>
+          <span>কার্ট</span>
+          <span class="cart-badge">3</span>
+        </button>
+        <button class="nav-icon-btn" aria-label="অ্যাকাউন্ট">
+          <i class="bi bi-person-circle"></i>
+          <span>অ্যাকাউন্ট</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Category nav with Mega Menu -->
+<div class="cat-nav">
+  <div class="container">
+    <ul class="cat-list">
+
+      <!-- সব বিভাগ — sidebar mega -->
+      <li>
+        <a href="#" class="cat-all-btn" style="display:flex;align-items:center;gap:6px;padding:11px 18px;color:#fff;text-decoration:none;font-size:13.5px;white-space:nowrap;border-bottom:2.5px solid transparent;">
+          <i class="bi bi-grid-fill"></i> সব বিভাগ <i class="bi bi-chevron-down mm-arrow"></i>
+        </a>
+        <div class="mega-all">
+          <div class="mega-all-sidebar">
+            <a href="#" class="active"><i class="bi bi-book-half"></i> উপন্যাস</a>
+            <a href="#"><i class="bi bi-feather2"></i> কবিতা</a>
+            <a href="#"><i class="bi bi-balloon-heart"></i> শিশু সাহিত্য</a>
+            <a href="#"><i class="bi bi-moon-stars"></i> ইসলামিক বই</a>
+            <a href="#"><i class="bi bi-globe2"></i> অনুবাদ সাহিত্য</a>
+            <a href="#"><i class="bi bi-person-lines-fill"></i> আত্মজীবনী</a>
+            <a href="#"><i class="bi bi-cpu"></i> বিজ্ঞান ও প্রযুক্তি</a>
+            <a href="#"><i class="bi bi-briefcase"></i> ব্যবসা ও উদ্যোগ</a>
+            <a href="#"><i class="bi bi-heart-pulse"></i> স্বাস্থ্য ও জীবন</a>
+            <a href="#"><i class="bi bi-easel2"></i> শিল্প ও সংস্কৃতি</a>
+            <a href="#"><i class="bi bi-trophy"></i> খেলাধুলা</a>
+            <a href="#"><i class="bi bi-geo-alt"></i> ভ্রমণ</a>
+          </div>
+          <div class="mega-all-content">
+            <div class="mm-col-head"><i class="bi bi-book-half"></i> উপন্যাস — উপবিভাগ</div>
+            <div class="row g-0">
+              <div class="col-6">
+                <ul class="mm-links">
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> বাংলা উপন্যাস <span class="mm-count">৪,২০০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> মুক্তিযুদ্ধের উপন্যাস <span class="mm-count">৮৬০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> সামাজিক উপন্যাস <span class="mm-count">১,৩৪০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> রোমান্টিক উপন্যাস <span class="mm-count">২,১০০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> রহস্য ও গোয়েন্দা <span class="mm-count">৯৮০</span></a></li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="mm-links">
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> ঐতিহাসিক উপন্যাস <span class="mm-count">৫৪০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> বিজ্ঞান কল্পকাহিনী <span class="mm-count">৩২০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> ভৌতিক উপন্যাস <span class="mm-count">২৬০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> থ্রিলার <span class="mm-count">৪৮০</span></a></li>
+                  <li><a href="#"><i class="bi bi-arrow-right-short"></i> সব উপন্যাস দেখুন →</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mm-col-head mt-3"><i class="bi bi-fire"></i> জনপ্রিয় লেখক</div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#" style="background:var(--parchment);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:12px;text-decoration:none;border:1px solid var(--border);">হুমায়ূন আহমেদ</a>
+              <a href="#" style="background:var(--parchment);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:12px;text-decoration:none;border:1px solid var(--border);">রবীন্দ্রনাথ ঠাকুর</a>
+              <a href="#" style="background:var(--parchment);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:12px;text-decoration:none;border:1px solid var(--border);">মানিক বন্দ্যোপাধ্যায়</a>
+              <a href="#" style="background:var(--parchment);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:12px;text-decoration:none;border:1px solid var(--border);">শরৎচন্দ্র চট্টোপাধ্যায়</a>
+              <a href="#" style="background:var(--parchment);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:12px;text-decoration:none;border:1px solid var(--border);">আনিসুল হক</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- হোম -->
+      <li class="active"><a href="#"><i class="bi bi-house-heart"></i> হোম</a></li>
+
+      <!-- বেস্টসেলার -->
+      <li>
+        <a href="#"><i class="bi bi-fire"></i> বেস্টসেলার <i class="bi bi-chevron-down mm-arrow"></i></a>
+        <div class="mega-menu mm-wide">
+          <div class="row g-4">
+            <div class="col-3">
+              <div class="mm-col-head"><i class="bi bi-trophy"></i> এই সপ্তাহ</div>
+              <ul class="mm-links">
+                <li><a href="#">পদ্মা নদীর মাঝি <span class="mm-count">#১</span></a></li>
+                <li><a href="#">শেষের কবিতা <span class="mm-count">#২</span></a></li>
+                <li><a href="#">আগুনের পরশমণি <span class="mm-count">#৩</span></a></li>
+                <li><a href="#">কালো বরফ <span class="mm-count">#৪</span></a></li>
+                <li><a href="#">লালসালু <span class="mm-count">#৫</span></a></li>
+              </ul>
+            </div>
+            <div class="col-3">
+              <div class="mm-col-head"><i class="bi bi-graph-up-arrow"></i> এই মাস</div>
+              <ul class="mm-links">
+                <li><a href="#">বিষাদ সিন্ধু</a></li>
+                <li><a href="#">চাঁদের অমাবস্যা</a></li>
+                <li><a href="#">নৌকাডুবি</a></li>
+                <li><a href="#">রাইফেল রোটি আওরাত</a></li>
+                <li><a href="#">অপরাহ্ণ</a></li>
+              </ul>
+            </div>
+            <div class="col-3">
+              <div class="mm-col-head"><i class="bi bi-star"></i> সর্বকালের সেরা</div>
+              <ul class="mm-links">
+                <li><a href="#">গোরা</a></li>
+                <li><a href="#">দেবদাস</a></li>
+                <li><a href="#">শ্রীকান্ত</a></li>
+                <li><a href="#">পথের পাঁচালী</a></li>
+                <li><a href="#">ক্ষুধা ও আশা</a></li>
+              </ul>
+            </div>
+            <div class="col-3">
+              <div class="mm-banner">
+                <div class="mm-off">৩০%</div>
+                <div class="mm-off-label">বেস্টসেলার বইয়ে ছাড়</div>
+                <a href="#" class="mm-btn">এখনই নিন</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- উপন্যাস -->
+      <li>
+        <a href="#"><i class="bi bi-book-half"></i> উপন্যাস <i class="bi bi-chevron-down mm-arrow"></i></a>
+        <div class="mega-menu mm-wide">
+          <div class="row g-4">
+            <div class="col-3">
+              <div class="mm-col-head"><i class="bi bi-flag"></i> বাংলাদেশ</div>
+              <ul class="mm-links">
+                <li><a href="#">হুমায়ূন আহমেদ</a></li>
+                <li><a href="#">আনিসুল হক</a></li>
+                <li><a href="#">ইমদাদুল হক মিলন</a></li>
+                <li><a href="#">সেলিনা হোসেন</a></li>
+                <li><a href="#">শওকত আলী</a></li>
+                <li><a href="#">সব দেখুন →</a></li>
+              </ul>
+            </div>
+            <div class="col-3">
+              <div class="mm-col-head"><i class="bi bi-globe2"></i> পশ্চিমবঙ্গ</div>
+              <ul class="mm-links">
+                <li><a href="#">রবীন্দ্রনাথ ঠাকুর</a></li>
+                <li><a href="#">শরৎচন্দ্র</a></li>
+                <li><a href="#">মানিক বন্দ্যোপাধ্যায়</a></li>
+                <li><a href="#">বিভূতিভূষণ</a></li>
+                <li><a href="#">সুনীল গঙ্গোপাধ্যায়</a></li>
+                <li><a href="#">সব দেখুন →</a></li>
+              </ul>
+            </div>
+            <div class="col-3">
+              <div class="mm-col-head"><i class="bi bi-tags"></i> ধরন</div>
+              <ul class="mm-links">
+                <li><a href="#">রোমান্টিক</a></li>
+                <li><a href="#">রহস্য ও গোয়েন্দা</a></li>
+                <li><a href="#">ঐতিহাসিক</a></li>
+                <li><a href="#">মুক্তিযুদ্ধ</a></li>
+                <li><a href="#">থ্রিলার</a></li>
+                <li><a href="#">ভৌতিক</a></li>
+              </ul>
+            </div>
+            <div class="col-3">
+              <div class="mm-featured">
+                <div class="mm-featured-title">⭐ নির্বাচিত বই</div>
+                <a href="#" class="mm-book-thumb">
+                  <div class="mm-book-cover bc-rust"><span>পদ্মা নদীর মাঝি</span></div>
+                  <div class="mm-book-info">
+                    <div class="mm-book-name">পদ্মা নদীর মাঝি</div>
+                    <div class="mm-book-author">মানিক বন্দ্যোপাধ্যায়</div>
+                    <div class="mm-book-price">৳ ২৮০</div>
+                  </div>
+                </a>
+                <a href="#" class="mm-book-thumb">
+                  <div class="mm-book-cover bc-navy"><span>শেষের কবিতা</span></div>
+                  <div class="mm-book-info">
+                    <div class="mm-book-name">শেষের কবিতা</div>
+                    <div class="mm-book-author">রবীন্দ্রনাথ ঠাকুর</div>
+                    <div class="mm-book-price">৳ ৩২০</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- কবিতা -->
+      <li>
+        <a href="#"><i class="bi bi-feather"></i> কবিতা <i class="bi bi-chevron-down mm-arrow"></i></a>
+        <div class="mega-menu">
+          <div class="row g-4">
+            <div class="col-4">
+              <div class="mm-col-head"><i class="bi bi-feather2"></i> বিভাগ</div>
+              <ul class="mm-links">
+                <li><a href="#">আধুনিক কবিতা <span class="mm-count">২,৩০০</span></a></li>
+                <li><a href="#">রবীন্দ্র কবিতা <span class="mm-count">৮৮০</span></a></li>
+                <li><a href="#">নজরুল গীতিকা <span class="mm-count">৪৬০</span></a></li>
+                <li><a href="#">লোক কবিতা <span class="mm-count">৩৪০</span></a></li>
+                <li><a href="#">হাইকু ও সনেট <span class="mm-count">১৮০</span></a></li>
+                <li><a href="#">শিশুদের ছড়া <span class="mm-count">১,১০০</span></a></li>
+              </ul>
+            </div>
+            <div class="col-4">
+              <div class="mm-col-head"><i class="bi bi-person"></i> জনপ্রিয় কবি</div>
+              <ul class="mm-links">
+                <li><a href="#">রবীন্দ্রনাথ ঠাকুর</a></li>
+                <li><a href="#">কাজী নজরুল ইসলাম</a></li>
+                <li><a href="#">জীবনানন্দ দাশ</a></li>
+                <li><a href="#">শামসুর রাহমান</a></li>
+                <li><a href="#">আল মাহমুদ</a></li>
+                <li><a href="#">নির্মলেন্দু গুণ</a></li>
+              </ul>
+            </div>
+            <div class="col-4">
+              <div class="mm-featured">
+                <div class="mm-featured-title">✨ সদ্য প্রকাশিত</div>
+                <a href="#" class="mm-book-thumb">
+                  <div class="mm-book-cover bc-brown"><span>অপরাহ্ণ</span></div>
+                  <div class="mm-book-info">
+                    <div class="mm-book-name">অপরাহ্ণ</div>
+                    <div class="mm-book-author">জীবনানন্দ দাশ</div>
+                    <div class="mm-book-price">৳ ১৮০</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- শিশু বই -->
+      <li>
+        <a href="#"><i class="bi bi-balloon-heart"></i> শিশু বই <i class="bi bi-chevron-down mm-arrow"></i></a>
+        <div class="mega-menu mm-right">
+          <div class="row g-4">
+            <div class="col-4">
+              <div class="mm-col-head"><i class="bi bi-balloon-heart"></i> বয়স অনুযায়ী</div>
+              <ul class="mm-links">
+                <li><a href="#">৩–৬ বছর (ছবির বই)</a></li>
+                <li><a href="#">৬–৯ বছর</a></li>
+                <li><a href="#">৯–১২ বছর</a></li>
+                <li><a href="#">কিশোর উপন্যাস</a></li>
+                <li><a href="#">বিজ্ঞান ও কৌতূহল</a></li>
+              </ul>
+            </div>
+            <div class="col-4">
+              <div class="mm-col-head"><i class="bi bi-tags"></i> ধরন</div>
+              <ul class="mm-links">
+                <li><a href="#">রূপকথা ও গল্প</a></li>
+                <li><a href="#">ছড়া ও কবিতা</a></li>
+                <li><a href="#">কমিক ও গ্রাফিক নভেল</a></li>
+                <li><a href="#">শিক্ষামূলক বই</a></li>
+                <li><a href="#">ধর্মীয় শিশু বই</a></li>
+              </ul>
+            </div>
+            <div class="col-4">
+              <div class="mm-banner">
+                <div style="font-size:28px; margin-bottom:6px;">🎒</div>
+                <div class="mm-off" style="font-size:28px;">২০%</div>
+                <div class="mm-off-label">শিশু বইয়ে বিশেষ ছাড়</div>
+                <a href="#" class="mm-btn">অফার দেখুন</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- ইসলামিক -->
+      <li>
+        <a href="#"><i class="bi bi-moon-stars"></i> ইসলামিক <i class="bi bi-chevron-down mm-arrow"></i></a>
+        <div class="mega-menu mm-right">
+          <div class="row g-4">
+            <div class="col-4">
+              <div class="mm-col-head"><i class="bi bi-moon-stars"></i> বিভাগ</div>
+              <ul class="mm-links">
+                <li><a href="#">কুরআন ও তাফসির <span class="mm-count">৩৪০</span></a></li>
+                <li><a href="#">হাদিস শরিফ <span class="mm-count">২৮০</span></a></li>
+                <li><a href="#">সিরাত ও জীবনী <span class="mm-count">৫৬০</span></a></li>
+                <li><a href="#">ফিকহ ও মাসআলা <span class="mm-count">৪২০</span></a></li>
+                <li><a href="#">দোয়া ও জিকির <span class="mm-count">১৮০</span></a></li>
+                <li><a href="#">ইসলামিক উপন্যাস <span class="mm-count">৭৮০</span></a></li>
+              </ul>
+            </div>
+            <div class="col-4">
+              <div class="mm-col-head"><i class="bi bi-person"></i> লেখক</div>
+              <ul class="mm-links">
+                <li><a href="#">মিজানুর রহমান আজহারি</a></li>
+                <li><a href="#">ড. জাকির নায়েক</a></li>
+                <li><a href="#">ইউসুফ আল-কারযাবি</a></li>
+                <li><a href="#">আবু বকর মুহাম্মাদ যাকারিয়া</a></li>
+                <li><a href="#">আরিফ আজাদ</a></li>
+              </ul>
+            </div>
+            <div class="col-4">
+              <div class="mm-featured">
+                <div class="mm-featured-title">📿 বিশেষ সংগ্রহ</div>
+                <a href="#" class="mm-book-thumb">
+                  <div class="mm-book-cover bc-sage"><span>বিষাদ সিন্ধু</span></div>
+                  <div class="mm-book-info">
+                    <div class="mm-book-name">বিষাদ সিন্ধু</div>
+                    <div class="mm-book-author">মীর মশাররফ হোসেন</div>
+                    <div class="mm-book-price">৳ ৩৮০</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- নতুন বই -->
+      <li>
+        <a href="#"><i class="bi bi-rocket-takeoff"></i> নতুন বই</a>
+      </li>
+
+      <!-- ছাড়ের বই -->
+      <li>
+        <a href="#" style="color: var(--gold) !important;"><i class="bi bi-percent"></i> ছাড়ের বই</a>
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero-section p-0">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-eyebrow">📖 বাংলাদেশের সেরা বই ঘর</div>
+        <h1 class="hero-title">
+          প্রতিটি বই একটি<br>
+          <em>নতুন দুনিয়া</em> খুলে দেয়
+        </h1>
+        <p class="hero-desc">
+          এক লাখেরও বেশি বই থেকে বেছে নিন। দেশের সেরা লেখকদের সর্বশেষ রচনা, 
+          বিশেষ ছাড়ে — সরাসরি আপনার দরজায়।
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#" class="btn-rust"><i class="bi bi-book-fill"></i> বই খুঁজুন</a>
+          <a href="#" class="btn-outline-parchment">ক্যাটালগ দেখুন →</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">১,০০,০০০+</div>
+            <div class="hero-stat-label">বইয়ের সংগ্রহ</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">৫০,০০০+</div>
+            <div class="hero-stat-label">পাঠকের পরিবার</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">৮,০০০+</div>
+            <div class="hero-stat-label">লেখক ও প্রকাশক</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promo strip -->
+<div class="promo-strip">
+  <div class="container">
+    <div class="d-flex justify-content-around align-items-center flex-wrap gap-3">
+      <div class="promo-item">
+        <i class="bi bi-truck"></i>
+        <div><strong>ফ্রি ডেলিভারি</strong> ৩০০ টাকার উপরে অর্ডারে</div>
+      </div>
+      <div class="promo-divider d-none d-md-block"></div>
+      <div class="promo-item">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        <div><strong>সহজ রিটার্ন</strong> ৭ দিনের মধ্যে ফেরত দিন</div>
+      </div>
+      <div class="promo-divider d-none d-md-block"></div>
+      <div class="promo-item">
+        <i class="bi bi-shield-check"></i>
+        <div><strong>আসল বই গ্যারান্টি</strong> প্রকাশক সরাসরি</div>
+      </div>
+      <div class="promo-divider d-none d-md-block"></div>
+      <div class="promo-item">
+        <i class="bi bi-headset"></i>
+        <div><strong>২৪/৭ সাপোর্ট</strong> সবসময় পাশে আছি</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Categories -->
+<section>
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div class="section-head mb-0">
+        <div class="section-eyebrow">বিভাগ</div>
+        <h2 class="section-title">বিষয় অনুযায়ী খুঁজুন</h2>
+      </div>
+      <a href="#" class="section-link">সব বিভাগ <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="#" class="cat-card">
+          <i class="bi bi-journal-richtext" style="color:var(--rust)"></i>
+          <div class="cat-name">উপন্যাস</div>
+          <div class="cat-count">১২,৪০০+ বই</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="#" class="cat-card">
+          <i class="bi bi-feather2" style="color:var(--gold)"></i>
+          <div class="cat-name">কবিতা</div>
+          <div class="cat-count">৫,৮০০+ বই</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="#" class="cat-card">
+          <i class="bi bi-balloon-heart" style="color:#e85d78"></i>
+          <div class="cat-name">শিশু সাহিত্য</div>
+          <div class="cat-count">৮,২০০+ বই</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="#" class="cat-card">
+          <i class="bi bi-moon-stars" style="color:var(--sage)"></i>
+          <div class="cat-name">ইসলামিক</div>
+          <div class="cat-count">৯,৬০০+ বই</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="#" class="cat-card">
+          <i class="bi bi-globe2" style="color:#4a7a9b"></i>
+          <div class="cat-name">অনুবাদ</div>
+          <div class="cat-count">৬,৩০০+ বই</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="#" class="cat-card">
+          <i class="bi bi-person-lines-fill" style="color:var(--rust-dk)"></i>
+          <div class="cat-name">আত্মজীবনী</div>
+          <div class="cat-count">৩,৫০০+ বই</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bestsellers -->
+<section style="background: var(--parchment); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div class="section-head mb-0">
+        <div class="section-eyebrow">🔥 জনপ্রিয়</div>
+        <h2 class="section-title">বেস্টসেলার বই</h2>
+      </div>
+      <a href="#" class="section-link">সব দেখুন <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-rust">
+              <span class="book-badge">বেস্টসেলার</span>
+              <div class="book-title-on-cover">পদ্মা নদীর মাঝি</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">উপন্যাস</div>
+            <div class="book-name">পদ্মা নদীর মাঝি</div>
+            <div class="book-author">মানিক বন্দ্যোপাধ্যায়</div>
+            <div class="book-rating">★★★★★ <span>(৪২৮)</span></div>
+            <div class="book-price">৳ ২৮০ <del>৳ ৩৫০</del></div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-navy">
+              <span class="book-badge new">নতুন</span>
+              <div class="book-title-on-cover">শেষের কবিতা</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">উপন্যাস</div>
+            <div class="book-name">শেষের কবিতা</div>
+            <div class="book-author">রবীন্দ্রনাথ ঠাকুর</div>
+            <div class="book-rating">★★★★★ <span>(৬১২)</span></div>
+            <div class="book-price">৳ ৩২০</div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-sage">
+              <span class="book-badge sale">৩০% ছাড়</span>
+              <div class="book-title-on-cover">আগুনের পরশমণি</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">মুক্তিযুদ্ধ</div>
+            <div class="book-name">আগুনের পরশমণি</div>
+            <div class="book-author">হুমায়ূন আহমেদ</div>
+            <div class="book-rating">★★★★☆ <span>(৩৮৫)</span></div>
+            <div class="book-price">৳ ২১০ <del>৳ ৩০০</del></div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-plum">
+              <span class="book-badge">বেস্টসেলার</span>
+              <div class="book-title-on-cover">কালো বরফ</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">উপন্যাস</div>
+            <div class="book-name">কালো বরফ</div>
+            <div class="book-author">মাহমুদুল হক</div>
+            <div class="book-rating">★★★★★ <span>(২৯৪)</span></div>
+            <div class="book-price">৳ ৩৫০</div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="offer-banner">
+          <div class="offer-tag">⚡ সীমিত সময়ের অফার</div>
+          <div class="offer-title">যেকোনো ৩টি বইয়ে<br><em>৪০% পর্যন্ত ছাড়</em></div>
+          <div class="offer-desc">এই অফার শেষ হওয়ার আগেই অর্ডার করুন। স্টক সীমিত।</div>
+          <div class="offer-timer">
+            <div class="timer-box"><div class="timer-num">০৪</div><div class="timer-label">ঘণ্টা</div></div>
+            <div class="timer-box"><div class="timer-num">২৮</div><div class="timer-label">মিনিট</div></div>
+            <div class="timer-box"><div class="timer-num">৪৫</div><div class="timer-label">সেকেন্ড</div></div>
+          </div>
+          <a href="#" class="btn-rust"><i class="bi bi-lightning-charge-fill"></i> অফার বই দেখুন</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3 h-100">
+          <div class="col-6">
+            <div class="book-card h-100">
+              <div class="book-cover" style="aspect-ratio:unset; height:140px;">
+                <div class="book-spine bc-gold h-100">
+                  <div class="book-title-on-cover" style="font-size:13px;">নৌকাডুবি</div>
+                </div>
+              </div>
+              <div class="book-body">
+                <div class="book-name" style="font-size:13px;">নৌকাডুবি</div>
+                <div class="book-author" style="font-size:11px;">রবীন্দ্রনাথ ঠাকুর</div>
+                <div class="book-price" style="font-size:15px;">৳ ২৬০</div>
+                <button class="btn-add-cart" style="font-size:12px; padding:7px 0;"><i class="bi bi-bag-plus"></i> কার্টে</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="book-card h-100">
+              <div class="book-cover" style="aspect-ratio:unset; height:140px;">
+                <div class="book-spine bc-teal h-100">
+                  <div class="book-title-on-cover" style="font-size:13px;">লালসালু</div>
+                </div>
+              </div>
+              <div class="book-body">
+                <div class="book-name" style="font-size:13px;">লালসালু</div>
+                <div class="book-author" style="font-size:11px;">সৈয়দ ওয়ালীউল্লাহ</div>
+                <div class="book-price" style="font-size:15px;">৳ ২৪০</div>
+                <button class="btn-add-cart" style="font-size:12px; padding:7px 0;"><i class="bi bi-bag-plus"></i> কার্টে</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals -->
+<section style="background: var(--parchment); border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div class="section-head mb-0">
+        <div class="section-eyebrow">🆕 সদ্য এসেছে</div>
+        <h2 class="section-title">নতুন বই</h2>
+      </div>
+      <a href="#" class="section-link">সব দেখুন <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-brown">
+              <span class="book-badge new">নতুন</span>
+              <div class="book-title-on-cover">অপরাহ্ণ</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">কবিতা</div>
+            <div class="book-name">অপরাহ্ণ</div>
+            <div class="book-author">জীবনানন্দ দাশ</div>
+            <div class="book-rating">★★★★★ <span>(১৮৭)</span></div>
+            <div class="book-price">৳ ১৮০</div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-slate">
+              <span class="book-badge new">নতুন</span>
+              <div class="book-title-on-cover">একাত্তরের চিঠি</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">ইতিহাস</div>
+            <div class="book-name">একাত্তরের চিঠি</div>
+            <div class="book-author">বিভিন্ন লেখক</div>
+            <div class="book-rating">★★★★☆ <span>(২১৩)</span></div>
+            <div class="book-price">৳ ৪০০</div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-plum">
+              <span class="book-badge new">নতুন</span>
+              <div class="book-title-on-cover">চাঁদের অমাবস্যা</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">রহস্য</div>
+            <div class="book-name">চাঁদের অমাবস্যা</div>
+            <div class="book-author">সৈয়দ ওয়ালীউল্লাহ</div>
+            <div class="book-rating">★★★★★ <span>(৩৪১)</span></div>
+            <div class="book-price">৳ ২৫০</div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover">
+            <div class="book-spine bc-rust">
+              <span class="book-badge new">নতুন</span>
+              <div class="book-title-on-cover">বিষাদ সিন্ধু</div>
+            </div>
+          </div>
+          <div class="book-body">
+            <div class="book-genre">ইসলামিক</div>
+            <div class="book-name">বিষাদ সিন্ধু</div>
+            <div class="book-author">মীর মশাররফ হোসেন</div>
+            <div class="book-rating">★★★★★ <span>(৫২৮)</span></div>
+            <div class="book-price">৳ ৩৮০</div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-grid">
+
+      <!-- Visual: stacked books -->
+      <div class="newsletter-visual">
+        <div class="nv-stack">
+          <div class="nv-card nv-1"><span>নতুন বই</span></div>
+          <div class="nv-card nv-2"><span>সাপ্তাহিক অফার</span></div>
+          <div class="nv-card nv-3"><span>লেখক খবর</span></div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="newsletter-content">
+        <div class="nl-eyebrow"><i class="bi bi-envelope-paper-heart-fill"></i> নিউজলেটার</div>
+        <h3>নতুন বইয়ের খবর পান <em>সবার আগে</em></h3>
+        <p>প্রতি সপ্তাহে নতুন বই প্রকাশের খবর, বিশেষ ছাড় এবং প্রিয় লেখকদের সাম্প্রতিক রচনা সরাসরি আপনার ইনবক্সে পৌঁছে দিই।</p>
+
+        <div class="newsletter-form">
+          <div class="nl-input-wrap">
+            <i class="bi bi-envelope"></i>
+            <input type="email" placeholder="আপনার ইমেইল ঠিকানা লিখুন...">
+          </div>
+          <button type="submit"><i class="bi bi-send-fill"></i> সাবস্ক্রাইব</button>
+        </div>
+
+        <div class="nl-trust-row">
+          <div class="nl-trust-item"><i class="bi bi-check-circle-fill"></i> স্প্যাম নয়</div>
+          <div class="nl-trust-item"><i class="bi bi-check-circle-fill"></i> যেকোনো সময় বাতিল করুন</div>
+          <div class="nl-trust-item"><i class="bi bi-check-circle-fill"></i> সপ্তাহে ১টি ইমেইল</div>
+        </div>
+
+        <div class="nl-avatars">
+          <div class="nl-avatar-stack">
+            <div class="nl-avatar av-1">র</div>
+            <div class="nl-avatar av-2">ত</div>
+            <div class="nl-avatar av-3">স</div>
+            <div class="nl-avatar av-4">আ</div>
+          </div>
+          <div class="nl-subscriber-text"><strong>৫০,০০০+</strong> পাঠক ইতিমধ্যে যুক্ত আছেন</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-logo">পাঠ<span>শালা</span></div>
+        <p>বাংলাদেশের সেরা অনলাইন বইয়ের দোকান। আমরা বিশ্বাস করি প্রতিটি বই একটি নতুন জগতের দরজা খুলে দেয়।</p>
+        <div class="footer-social mt-3">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6>বিভাগ</h6>
+        <ul>
+          <li><a href="#">উপন্যাস</a></li>
+          <li><a href="#">কবিতা</a></li>
+          <li><a href="#">শিশু বই</a></li>
+          <li><a href="#">ইসলামিক</a></li>
+          <li><a href="#">অনুবাদ</a></li>
+          <li><a href="#">বিজ্ঞান</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6>সহায়তা</h6>
+        <ul>
+          <li><a href="#">আমাদের সম্পর্কে</a></li>
+          <li><a href="#">অর্ডার করুন</a></li>
+          <li><a href="#">ট্র্যাক অর্ডার</a></li>
+          <li><a href="#">রিটার্ন পলিসি</a></li>
+          <li><a href="#">প্রাইভেসি পলিসি</a></li>
+          <li><a href="#">যোগাযোগ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h6>যোগাযোগ</h6>
+        <ul>
+          <li><a href="#"><i class="bi bi-geo-alt me-2"></i>২৩, পুরান ঢাকা, ঢাকা-১১০০</a></li>
+          <li><a href="#"><i class="bi bi-telephone me-2"></i>০১৭০০-০০০০০০</a></li>
+          <li><a href="#"><i class="bi bi-envelope me-2"></i>info@pathshala.com.bd</a></li>
+          <li><a href="#"><i class="bi bi-clock me-2"></i>শনি–বৃহস্পতি: সকাল ৯টা – রাত ৯টা</a></li>
+        </ul>
+        <div class="mt-3 d-flex gap-2 flex-wrap" style="font-size:12px; color:#504840;">
+          <span style="border:1px solid #333; padding:4px 10px; border-radius:4px;">bKash</span>
+          <span style="border:1px solid #333; padding:4px 10px; border-radius:4px;">Nagad</span>
+          <span style="border:1px solid #333; padding:4px 10px; border-radius:4px;">Rocket</span>
+          <span style="border:1px solid #333; padding:4px 10px; border-radius:4px;">VISA / MC</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <span>© ২০২৫ পাঠশালা। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>তৈরি হয়েছে 🖤 ভালোবাসা দিয়ে, বইয়ের জন্য</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

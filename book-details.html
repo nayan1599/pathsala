@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>পদ্মা নদীর মাঝি — পাঠশালা</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --ink:       #1c1610;
+      --parchment: #f5f0e8;
+      --cream:     #fdf9f2;
+      --rust:      #b84a2e;
+      --rust-dk:   #8f3621;
+      --gold:      #c9963a;
+      --sage:      #4a6741;
+      --muted:     #7a6f60;
+      --border:    #e2dbd0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      background: var(--ink);
+      color: #b0a898;
+      font-size: 12.5px;
+      padding: 6px 0;
+    }
+    .topbar a { color: #d4c9b8; text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+    .topbar .divider { opacity: 0.3; margin: 0 10px; }
+
+    /* ── Navbar ── */
+    .site-nav {
+      background: var(--parchment);
+      border-bottom: 1.5px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(28,22,16,0.07);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo span { color: var(--rust); }
+    .logo-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; display: block; }
+
+    .search-bar { border: 1.5px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; display: flex; transition: border-color .2s; }
+    .search-bar:focus-within { border-color: var(--rust); }
+    .search-bar select { border: none; border-right: 1.5px solid var(--border); background: var(--parchment); padding: 0 10px; font-size: 13px; color: var(--muted); outline: none; font-family: inherit; min-width: 110px; cursor: pointer; }
+    .search-bar input { flex: 1; border: none; padding: 9px 14px; font-size: 14px; color: var(--ink); outline: none; font-family: inherit; background: transparent; }
+    .search-bar button { background: var(--rust); border: none; color: #fff; padding: 0 16px; font-size: 17px; cursor: pointer; transition: background .2s; }
+    .search-bar button:hover { background: var(--rust-dk); }
+
+    .nav-icon-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; background: none; border: none; color: var(--ink); font-size: 11px; cursor: pointer; padding: 4px 10px; border-radius: 6px; transition: background .15s, color .15s; font-family: inherit; position: relative; }
+    .nav-icon-btn i { font-size: 22px; }
+    .nav-icon-btn:hover { background: rgba(184,74,46,.08); color: var(--rust); }
+    .cart-badge { position: absolute; top: 2px; right: 6px; background: var(--rust); color: #fff; font-size: 10px; font-weight: 700; border-radius: 99px; padding: 1px 5px; min-width: 16px; text-align: center; line-height: 14px; }
+
+    /* ── Category nav ── */
+    .cat-nav { background: var(--ink); }
+    .cat-list { display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+    .cat-list::-webkit-scrollbar { display: none; }
+    .cat-list li a { display: flex; align-items: center; gap: 5px; padding: 10px 16px; color: #c0b8a8; text-decoration: none; font-size: 13px; white-space: nowrap; border-bottom: 2.5px solid transparent; transition: color .15s, border-color .15s; }
+    .cat-list li a:hover, .cat-list li.active a { color: #fff; border-bottom-color: var(--gold); }
+    .cat-all-btn { background: var(--rust); color: #fff !important; }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb-section { background: var(--parchment); border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .breadcrumb { margin: 0; font-size: 13px; }
+    .breadcrumb-item a { color: var(--muted); text-decoration: none; }
+    .breadcrumb-item a:hover { color: var(--rust); }
+    .breadcrumb-item.active { color: var(--ink); }
+    .breadcrumb-item + .breadcrumb-item::before { color: var(--border); }
+
+    /* ── Book Cover ── */
+    .book-cover-wrap {
+      position: sticky;
+      top: 100px;
+    }
+    .cover-3d {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      display: block;
+    }
+    .cover-main {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 4px 10px 10px 4px;
+      background: linear-gradient(160deg, #b84a2e, #7a2e1a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 20px 24px;
+      box-shadow:
+        -6px 6px 0 #7a2e1a,
+        -12px 12px 0 #5a1e0a,
+        0 20px 50px rgba(184,74,46,0.35),
+        0 8px 20px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-main::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 18px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0.05));
+      border-radius: 4px 0 0 4px;
+    }
+    .cover-main::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .cover-top { text-align: center; }
+    .cover-label { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .cover-title-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; text-align: center; line-height: 1.3; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .cover-ornament { color: rgba(255,255,255,0.25); font-size: 28px; margin: 8px 0; }
+    .cover-author-text { font-size: 12px; color: rgba(255,255,255,0.65); text-align: center; letter-spacing: 0.04em; }
+    .cover-bottom { text-align: center; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; }
+
+    .cover-actions { display: flex; gap: 8px; margin-top: 20px; max-width: 280px; margin-left: auto; margin-right: auto; }
+    .cover-action-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid var(--border); border-radius: 7px; background: #fff; color: var(--muted); font-size: 13px; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
+    .cover-action-btn:hover { border-color: var(--rust); color: var(--rust); }
+    .cover-action-btn i { font-size: 16px; }
+
+    .stock-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(74,103,65,0.1); color: var(--sage);
+      font-size: 12.5px; font-weight: 600;
+      padding: 5px 12px; border-radius: 5px;
+      border: 1px solid rgba(74,103,65,0.2);
+      margin-bottom: 16px;
+    }
+
+    /* ── Book Info ── */
+    .book-genre-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin-bottom: 8px; }
+    .book-detail-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .book-detail-subtitle { font-size: 16px; color: var(--muted); margin-bottom: 16px; font-style: italic; }
+    .author-link { color: var(--rust); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .author-link:hover { text-decoration: underline; color: var(--rust-dk); }
+
+    /* Rating */
+    .rating-row { display: flex; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+    .stars { color: var(--gold); font-size: 18px; letter-spacing: 1px; }
+    .rating-num { font-size: 22px; font-weight: 700; color: var(--ink); }
+    .rating-count { font-size: 13px; color: var(--muted); }
+    .rating-divider { color: var(--border); }
+    .sold-badge { font-size: 12.5px; color: var(--muted); background: var(--parchment); padding: 3px 10px; border-radius: 99px; }
+
+    /* Price */
+    .price-block { background: var(--parchment); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
+    .price-current { font-size: 34px; font-weight: 700; color: var(--rust); line-height: 1; }
+    .price-original { font-size: 16px; color: #aaa; text-decoration: line-through; margin-left: 10px; }
+    .price-discount { background: var(--rust); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+    .price-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Quantity */
+    .qty-row { display: flex; align-items: center; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+    .qty-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .qty-ctrl { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .qty-btn { width: 38px; height: 38px; border: none; background: var(--parchment); color: var(--ink); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; font-family: inherit; }
+    .qty-btn:hover { background: var(--border); }
+    .qty-input { width: 52px; height: 38px; border: none; border-left: 1.5px solid var(--border); border-right: 1.5px solid var(--border); text-align: center; font-size: 15px; font-weight: 600; font-family: inherit; color: var(--ink); background: #fff; outline: none; }
+
+    /* CTA Buttons */
+    .cta-row { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .btn-buy-now { flex: 1; background: var(--rust); color: #fff; border: none; border-radius: 8px; padding: 13px 20px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s, transform .15s; font-family: inherit; min-width: 140px; }
+    .btn-buy-now:hover { background: var(--rust-dk); transform: translateY(-1px); }
+    .btn-add-cart { flex: 1; background: var(--ink); color: #fff; border: none; border-radius: 8px; padding: 13px 20px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s, transform .15s; font-family: inherit; min-width: 140px; }
+    .btn-add-cart:hover { background: #2d2318; transform: translateY(-1px); }
+    .btn-wishlist { width: 50px; height: 50px; border: 1.5px solid var(--border); border-radius: 8px; background: #fff; color: var(--muted); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; flex-shrink: 0; }
+    .btn-wishlist:hover { border-color: #e85d78; color: #e85d78; }
+    .btn-wishlist.active { border-color: #e85d78; color: #e85d78; background: rgba(232,93,120,.05); }
+
+    /* Delivery info */
+    .delivery-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 20px; }
+    .delivery-row { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+    .delivery-row:last-child { border-bottom: none; }
+    .delivery-row i { font-size: 20px; color: var(--rust); flex-shrink: 0; margin-top: 1px; }
+    .delivery-row strong { font-weight: 600; font-size: 14px; display: block; color: var(--ink); }
+    .delivery-row span { color: var(--muted); font-size: 12.5px; }
+
+    /* ── Tabs ── */
+    .detail-tabs { margin-top: 40px; }
+    .nav-tabs { border-bottom: 2px solid var(--border); gap: 0; }
+    .nav-tabs .nav-link { color: var(--muted); font-size: 14px; font-weight: 500; padding: 10px 20px; border: none; border-bottom: 2.5px solid transparent; margin-bottom: -2px; border-radius: 0; font-family: inherit; transition: color .15s; }
+    .nav-tabs .nav-link:hover { color: var(--rust); border-bottom-color: var(--rust); background: transparent; }
+    .nav-tabs .nav-link.active { color: var(--rust); border-bottom-color: var(--rust); background: transparent; font-weight: 600; }
+    .tab-content { padding: 28px 0; }
+
+    /* Book details table */
+    .detail-table { width: 100%; font-size: 14px; }
+    .detail-table tr { border-bottom: 1px solid var(--border); }
+    .detail-table tr:last-child { border-bottom: none; }
+    .detail-table td { padding: 11px 8px; }
+    .detail-table td:first-child { color: var(--muted); width: 40%; font-weight: 500; }
+    .detail-table td:last-child { color: var(--ink); font-weight: 400; }
+
+    /* Description */
+    .desc-text { font-size: 15px; color: #3a3228; line-height: 1.85; }
+    .desc-text p { margin-bottom: 14px; }
+    .read-more-btn { background: none; border: 1.5px solid var(--border); padding: 7px 18px; border-radius: 6px; font-size: 13px; color: var(--rust); cursor: pointer; font-family: inherit; transition: all .15s; margin-top: 4px; }
+    .read-more-btn:hover { background: var(--parchment); }
+
+    /* ── Reviews ── */
+    .review-summary { background: var(--parchment); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+    .review-big-num { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 700; color: var(--ink); line-height: 1; }
+    .review-stars-big { color: var(--gold); font-size: 22px; margin: 6px 0; }
+    .review-total { font-size: 13px; color: var(--muted); }
+
+    .rating-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 13px; }
+    .rating-bar-label { white-space: nowrap; min-width: 30px; color: var(--muted); }
+    .rating-bar-track { flex: 1; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .rating-bar-fill { height: 100%; background: var(--gold); border-radius: 99px; }
+    .rating-bar-count { min-width: 28px; text-align: right; color: var(--muted); }
+
+    .review-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+    .reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--parchment); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--rust); border: 2px solid var(--border); flex-shrink: 0; }
+    .reviewer-name { font-weight: 600; font-size: 14.5px; color: var(--ink); }
+    .reviewer-date { font-size: 12px; color: var(--muted); }
+    .review-stars { color: var(--gold); font-size: 14px; }
+    .review-text { font-size: 14px; color: #4a4238; line-height: 1.75; margin-top: 8px; }
+    .review-helpful { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .review-helpful button { background: none; border: 1px solid var(--border); border-radius: 5px; padding: 3px 10px; font-size: 12px; color: var(--muted); cursor: pointer; font-family: inherit; margin-left: 6px; transition: all .15s; }
+    .review-helpful button:hover { border-color: var(--rust); color: var(--rust); }
+
+    .verified-badge { display: inline-block; background: rgba(74,103,65,0.1); color: var(--sage); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-left: 6px; }
+
+    /* ── Related books ── */
+    .section-head-sm { margin-bottom: 20px; }
+    .section-eyebrow-sm { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+    .section-title-sm { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin: 0; }
+
+    .book-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+    .book-card:hover { box-shadow: 0 8px 28px rgba(28,22,16,.12); transform: translateY(-3px); }
+    .book-cover-sm { aspect-ratio: 2/3; display: flex; align-items: flex-end; justify-content: center; padding: 16px 12px; position: relative; }
+    .book-badge { position: absolute; top: 8px; left: 8px; background: var(--rust); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 3px; }
+    .book-badge.new { background: var(--sage); }
+    .book-title-on-cover { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #fff; text-align: center; line-height: 1.3; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+    .book-body-sm { padding: 12px 14px 14px; }
+    .book-genre-sm { font-size: 11px; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 2px; }
+    .book-name-sm { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; line-height: 1.3; }
+    .book-author-sm { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .book-price-sm { font-size: 16px; font-weight: 700; color: var(--rust); margin-bottom: 8px; }
+    .book-price-sm del { font-size: 12px; color: #aaa; font-weight: 400; margin-left: 5px; }
+    .btn-cart-sm { background: var(--ink); color: #fff; border: none; border-radius: 6px; padding: 7px 0; width: 100%; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background .2s; font-family: inherit; }
+    .btn-cart-sm:hover { background: var(--rust); }
+
+    .bc-rust  { background: linear-gradient(160deg,#b84a2e,#7a2e1a); }
+    .bc-gold  { background: linear-gradient(160deg,#b8862e,#7a5a1a); }
+    .bc-sage  { background: linear-gradient(160deg,#3d6138,#274024); }
+    .bc-navy  { background: linear-gradient(160deg,#1e3a5f,#0d1f35); }
+    .bc-plum  { background: linear-gradient(160deg,#5c2d6e,#33184a); }
+    .bc-teal  { background: linear-gradient(160deg,#1e6060,#0d3636); }
+    .bc-brown { background: linear-gradient(160deg,#6b3e26,#3d2010); }
+
+    /* ── Footer mini ── */
+    .footer-mini { background: var(--ink); color: #7a6f60; padding: 28px 0; font-size: 13px; }
+    .footer-mini a { color: #7a6f60; text-decoration: none; margin: 0 10px; }
+    .footer-mini a:hover { color: #d4c9b8; }
+
+    /* Utility */
+    .tag-pill { display: inline-block; background: var(--parchment); border: 1px solid var(--border); border-radius: 99px; padding: 4px 12px; font-size: 12px; color: var(--muted); margin: 3px; text-decoration: none; transition: all .15s; }
+    .tag-pill:hover { border-color: var(--rust); color: var(--rust); }
+
+    @media (max-width:768px) {
+      .book-detail-title { font-size: 24px; }
+      .price-current { font-size: 26px; }
+      .book-cover-wrap { position: static; }
+      .cta-row { flex-direction: column; }
+      .btn-buy-now, .btn-add-cart { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i class="bi bi-telephone-fill me-1"></i> 01700-000000 <span class="divider">|</span> <i class="bi bi-envelope-fill me-1"></i> info@pathshala.com.bd</span>
+    <span class="d-flex gap-3">
+      <a href="#">অর্ডার ট্র্যাক করুন</a>
+      <a href="#">শাখাসমূহ</a>
+      <a href="#" style="color:var(--gold);">লগইন / সাইনআপ</a>
+    </span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-auto">
+        <a href="bookshop.html" class="logo">পাঠ<span>শালা</span><span class="logo-sub">বইয়ের দুনিয়া</span></a>
+      </div>
+      <div class="col">
+        <div class="search-bar">
+          <select aria-label="ক্যাটেগরি"><option>সব বই</option><option>উপন্যাস</option><option>কবিতা</option><option>শিশু সাহিত্য</option><option>ইসলামিক</option></select>
+          <input type="text" placeholder="বই বা লেখকের নাম লিখুন..." value="পদ্মা নদীর মাঝি">
+          <button aria-label="খুঁজুন"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+      <div class="col-auto d-flex gap-1">
+        <button class="nav-icon-btn"><i class="bi bi-heart"></i><span>ইচ্ছেতালিকা</span><span class="cart-badge">4</span></button>
+        <button class="nav-icon-btn"><i class="bi bi-bag"></i><span>কার্ট</span><span class="cart-badge">3</span></button>
+        <button class="nav-icon-btn"><i class="bi bi-person-circle"></i><span>অ্যাকাউন্ট</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Category nav -->
+<div class="cat-nav">
+  <div class="container">
+    <ul class="cat-list">
+      <li><a href="bookshop.html" class="cat-all-btn"><i class="bi bi-grid-fill"></i> সব বিভাগ</a></li>
+      <li><a href="bookshop.html"><i class="bi bi-house-heart"></i> হোম</a></li>
+      <li><a href="#"><i class="bi bi-fire"></i> বেস্টসেলার</a></li>
+      <li class="active"><a href="#"><i class="bi bi-book-half"></i> উপন্যাস</a></li>
+      <li><a href="#"><i class="bi bi-feather"></i> কবিতা</a></li>
+      <li><a href="#"><i class="bi bi-balloon-heart"></i> শিশু বই</a></li>
+      <li><a href="#"><i class="bi bi-moon-stars"></i> ইসলামিক</a></li>
+      <li><a href="#"><i class="bi bi-rocket-takeoff"></i> নতুন বই</a></li>
+      <li><a href="#" style="color:var(--gold)!important;"><i class="bi bi-percent"></i> ছাড়ের বই</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-section">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="bookshop.html"><i class="bi bi-house me-1"></i>হোম</a></li>
+        <li class="breadcrumb-item"><a href="#">উপন্যাস</a></li>
+        <li class="breadcrumb-item"><a href="#">বাংলা উপন্যাস</a></li>
+        <li class="breadcrumb-item active">পদ্মা নদীর মাঝি</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- Main Product Section -->
+<div class="container py-4 py-md-5">
+  <div class="row g-5">
+
+    <!-- Left: Book Cover -->
+    <div class="col-lg-4 col-md-5">
+      <div class="book-cover-wrap">
+        <div class="cover-3d">
+          <div class="cover-main">
+            <div class="cover-top">
+              <div class="cover-label">মানিক বন্দ্যোপাধ্যায়</div>
+              <div class="cover-title-text">পদ্মা নদীর মাঝি</div>
+            </div>
+            <div class="cover-ornament">❧</div>
+            <div class="cover-author-text">Padma Nadir Majhi</div>
+            <div class="cover-bottom">পাঠশালা প্রকাশনী · ২০২৪</div>
+          </div>
+        </div>
+        <div class="cover-actions">
+          <a href="#" class="cover-action-btn"><i class="bi bi-eye"></i> প্রিভিউ</a>
+          <a href="#" class="cover-action-btn"><i class="bi bi-share"></i> শেয়ার</a>
+          <a href="#" class="cover-action-btn"><i class="bi bi-printer"></i> প্রিন্ট</a>
+        </div>
+
+        <!-- Stock & Trust -->
+        <div class="text-center mt-3">
+          <div class="stock-badge"><i class="bi bi-check-circle-fill"></i> স্টকে আছে · মাত্র ১২টি বাকি</div>
+        </div>
+        <div class="d-flex justify-content-center gap-3 mt-2" style="font-size:12px; color:var(--muted);">
+          <span><i class="bi bi-shield-check text-success me-1"></i>আসল বই নিশ্চিত</span>
+          <span><i class="bi bi-arrow-counterclockwise me-1" style="color:var(--rust)"></i>৭ দিনে রিটার্ন</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Book Details -->
+    <div class="col-lg-8 col-md-7">
+
+      <div class="book-genre-tag"><i class="bi bi-tag-fill me-1"></i>বাংলা উপন্যাস · মুক্তিযুদ্ধ</div>
+      <h1 class="book-detail-title">পদ্মা নদীর মাঝি</h1>
+      <div class="book-detail-subtitle">Padma Nadir Majhi — একটি কালজয়ী উপন্যাস</div>
+
+      <div>
+        লেখক: <a href="#" class="author-link">মানিক বন্দ্যোপাধ্যায়</a>
+        <span style="color:var(--border); margin:0 8px;">|</span>
+        প্রকাশক: <a href="#" style="color:var(--muted); text-decoration:none; font-size:14px;">পাঠশালা প্রকাশনী</a>
+      </div>
+
+      <!-- Rating -->
+      <div class="rating-row">
+        <div class="stars">★★★★★</div>
+        <div class="rating-num">৪.৮</div>
+        <div class="rating-divider">|</div>
+        <div class="rating-count"><a href="#reviews" style="color:var(--rust); text-decoration:none;">৪২৮টি রিভিউ</a></div>
+        <div class="rating-divider">|</div>
+        <div class="sold-badge"><i class="bi bi-bag-check me-1"></i>৩,৪০০+ বিক্রি হয়েছে</div>
+      </div>
+
+      <!-- Price -->
+      <div class="price-block">
+        <div class="d-flex align-items-baseline flex-wrap gap-2">
+          <span class="price-current">৳ ২৮০</span>
+          <span class="price-original">৳ ৩৫০</span>
+          <span class="price-discount">২০% ছাড়</span>
+        </div>
+        <div class="price-note"><i class="bi bi-info-circle me-1"></i>মূল্যে ভ্যাট অন্তর্ভুক্ত। ৩০০ টাকার উপরে অর্ডারে ফ্রি ডেলিভারি।</div>
+      </div>
+
+      <!-- Edition selector -->
+      <div class="mb-3">
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">সংস্করণ বেছে নিন:</div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button onclick="selectEdition(this)" class="edition-btn active" style="padding:7px 16px; border:2px solid var(--rust); border-radius:7px; background:#fff; font-size:13.5px; font-weight:600; color:var(--rust); cursor:pointer; font-family:inherit;">পেপারব্যাক<br><small style="font-weight:400;font-size:11px;">৳ ২৮০</small></button>
+          <button onclick="selectEdition(this)" class="edition-btn" style="padding:7px 16px; border:2px solid var(--border); border-radius:7px; background:#fff; font-size:13.5px; color:var(--muted); cursor:pointer; font-family:inherit;">হার্ডকভার<br><small style="font-size:11px;">৳ ৪৫০</small></button>
+          <button onclick="selectEdition(this)" class="edition-btn" style="padding:7px 16px; border:2px solid var(--border); border-radius:7px; background:var(--parchment); font-size:13.5px; color:#bbb; cursor:not-allowed; font-family:inherit;">ই-বুক<br><small style="font-size:11px;">শীঘ্রই আসছে</small></button>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="qty-row">
+        <span class="qty-label">পরিমাণ:</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input class="qty-input" type="number" id="qty" value="1" min="1" max="20" readonly>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <span style="font-size:13px; color:var(--muted);">সর্বোচ্চ ২০টি</span>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-row">
+        <button class="btn-buy-now"><i class="bi bi-lightning-charge-fill"></i> এখনই কিনুন</button>
+        <button class="btn-add-cart" onclick="addToCart(this)"><i class="bi bi-bag-plus"></i> কার্টে যোগ করুন</button>
+        <button class="btn-wishlist" id="wishBtn" onclick="toggleWish()" title="ইচ্ছেতালিকায় যোগ করুন"><i class="bi bi-heart" id="wishIcon"></i></button>
+      </div>
+
+      <!-- Delivery info -->
+      <div class="delivery-box">
+        <div class="delivery-row">
+          <i class="bi bi-truck"></i>
+          <div>
+            <strong>ঢাকায় ডেলিভারি: ১–২ কার্যদিবস</strong>
+            <span>ঢাকার বাইরে ৩–৫ কার্যদিবস। ৩০০ টাকার উপরে অর্ডারে ফ্রি।</span>
+          </div>
+        </div>
+        <div class="delivery-row">
+          <i class="bi bi-arrow-counterclockwise"></i>
+          <div>
+            <strong>৭ দিনের মধ্যে রিটার্ন</strong>
+            <span>বই ক্ষতিগ্রস্ত বা ভুল হলে বিনামূল্যে রিটার্ন করুন।</span>
+          </div>
+        </div>
+        <div class="delivery-row">
+          <i class="bi bi-credit-card"></i>
+          <div>
+            <strong>নিরাপদ পেমেন্ট</strong>
+            <span>bKash, Nagad, Rocket, ভিসা/মাস্টারকার্ড, ক্যাশ অন ডেলিভারি।</span>
+          </div>
+        </div>
+        <div class="delivery-row">
+          <i class="bi bi-geo-alt"></i>
+          <div>
+            <strong>ডেলিভারি এলাকা নিশ্চিত করুন</strong>
+            <span>আপনার পিনকোড লিখুন:
+              <input type="text" placeholder="যেমন: ১২০৭" style="border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:13px;outline:none;width:100px;margin-left:6px;font-family:inherit;">
+              <button style="background:var(--rust);color:#fff;border:none;border-radius:5px;padding:3px 10px;font-size:13px;margin-left:4px;cursor:pointer;font-family:inherit;">চেক</button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="mt-3">
+        <span style="font-size:13px; color:var(--muted); margin-right:6px;">ট্যাগ:</span>
+        <a href="#" class="tag-pill">উপন্যাস</a>
+        <a href="#" class="tag-pill">বাংলা সাহিত্য</a>
+        <a href="#" class="tag-pill">মানিক বন্দ্যোপাধ্যায়</a>
+        <a href="#" class="tag-pill">ক্লাসিক</a>
+        <a href="#" class="tag-pill">পদ্মা</a>
+        <a href="#" class="tag-pill">জেলেজীবন</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="detail-tabs" id="reviews">
+    <ul class="nav nav-tabs" id="detailTabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#desc">বিবরণ</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#details">বইয়ের তথ্য</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#rev">রিভিউ <span class="badge" style="background:var(--rust);font-size:10px;margin-left:4px;">৪২৮</span></button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#author">লেখক পরিচিতি</button></li>
+    </ul>
+
+    <div class="tab-content" id="detailTabsContent">
+
+      <!-- Description -->
+      <div class="tab-pane fade show active" id="desc">
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="desc-text" id="descText" style="max-height:220px; overflow:hidden; transition: max-height .4s ease;">
+              <p>"পদ্মা নদীর মাঝি" মানিক বন্দ্যোপাধ্যায়ের একটি অবিস্মরণীয় উপন্যাস, যা বাংলা সাহিত্যের অন্যতম সেরা রচনা হিসেবে স্বীকৃত। এই উপন্যাসে পদ্মা নদীর তীরে বসবাসকারী জেলেদের জীবনের কঠিন বাস্তবতা অত্যন্ত জীবন্তভাবে চিত্রিত হয়েছে।</p>
+              <p>কুবের, মালা, কপিলা, হোসেন মিয়া — এই চরিত্রগুলো বাংলা সাহিত্যে চিরস্মরণীয় হয়ে আছে। কুবেরের মাঝি জীবনের সংগ্রাম, হোসেন মিয়ার চক্রান্ত এবং কপিলার সাথে তার সম্পর্ক উপন্যাসটিকে অসাধারণ মাত্রা দিয়েছে।</p>
+              <p>লেখক দারিদ্র্য, শোষণ, মানবিক সম্পর্ক এবং নদীমাতৃক বাংলার জীবনচিত্র এতটাই দক্ষতায় উপস্থাপন করেছেন যে পাঠক পদ্মার স্রোতে নিজেও ভেসে যান। উপন্যাসটি ১৯৩৬ সালে প্রথম প্রকাশিত হয় এবং পরবর্তীতে চলচ্চিত্রে রূপান্তরিত হয়।</p>
+              <p>মানিক বন্দ্যোপাধ্যায়ের লেখনীর বিশেষত্ব হলো তিনি মানুষের অন্তরের গভীরতম অনুভূতিকে সহজ ভাষায় প্রকাশ করতে পারতেন। এই উপন্যাসে তার সেই প্রতিভার পরিপূর্ণ বিকাশ ঘটেছে।</p>
+            </div>
+            <button class="read-more-btn" id="readMoreBtn" onclick="toggleReadMore()">
+              <i class="bi bi-chevron-down me-1"></i> আরো পড়ুন
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="tab-pane fade" id="details">
+        <div class="row">
+          <div class="col-lg-7">
+            <table class="detail-table">
+              <tr><td>লেখক</td><td>মানিক বন্দ্যোপাধ্যায়</td></tr>
+              <tr><td>প্রকাশক</td><td>পাঠশালা প্রকাশনী</td></tr>
+              <tr><td>প্রথম প্রকাশ</td><td>১৯৩৬ সাল</td></tr>
+              <tr><td>এই সংস্করণ</td><td>১৫তম মুদ্রণ, ২০২৪</td></tr>
+              <tr><td>পৃষ্ঠা সংখ্যা</td><td>২৪০ পৃষ্ঠা</td></tr>
+              <tr><td>ভাষা</td><td>বাংলা</td></tr>
+              <tr><td>বাঁধাই</td><td>পেপারব্যাক</td></tr>
+              <tr><td>ISBN</td><td>978-984-XXXX-XX-X</td></tr>
+              <tr><td>আকার</td><td>৮.৫ × ৫.৫ ইঞ্চি</td></tr>
+              <tr><td>ওজন</td><td>২৮০ গ্রাম</td></tr>
+              <tr><td>বিভাগ</td><td>বাংলা উপন্যাস, ক্লাসিক সাহিত্য</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="tab-pane fade" id="rev">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="review-summary text-center">
+              <div class="review-big-num">৪.৮</div>
+              <div class="review-stars-big">★★★★★</div>
+              <div class="review-total">৪২৮টি রিভিউ</div>
+              <hr style="border-color:var(--border); margin:16px 0;">
+              <div class="px-2">
+                <div class="rating-bar-row"><span class="rating-bar-label">৫★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:78%"></div></div><span class="rating-bar-count">৩৩৪</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">৪★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:14%"></div></div><span class="rating-bar-count">60</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">৩★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:5%"></div></div><span class="rating-bar-count">21</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">২★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div><span class="rating-bar-count">9</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">১★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div><span class="rating-bar-count">4</span></div>
+              </div>
+              <hr style="border-color:var(--border); margin:16px 0;">
+              <button onclick="document.getElementById('reviewForm').scrollIntoView({behavior:'smooth'})" style="background:var(--rust);color:#fff;border:none;border-radius:7px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;width:100%;font-family:inherit;"><i class="bi bi-pencil-square me-1"></i>রিভিউ লিখুন</button>
+            </div>
+          </div>
+          <div class="col-lg-8">
+
+            <div class="review-card">
+              <div class="d-flex align-items-start gap-3">
+                <div class="reviewer-avatar">র</div>
+                <div class="flex-1">
+                  <div class="d-flex align-items-center flex-wrap gap-2">
+                    <span class="reviewer-name">রাফিউল ইসলাম</span>
+                    <span class="verified-badge"><i class="bi bi-patch-check-fill me-1"></i>যাচাইকৃত ক্রেতা</span>
+                  </div>
+                  <div class="reviewer-date">১২ মে, ২০২৪</div>
+                  <div class="review-stars mt-1">★★★★★</div>
+                  <div class="review-text">বাংলা সাহিত্যের অন্যতম শ্রেষ্ঠ উপন্যাস। কুবেরের জীবনসংগ্রাম পড়তে পড়তে চোখে জল চলে আসে। মানিক বন্দ্যোপাধ্যায়ের লেখার গভীরতা অতুলনীয়। বইটির প্রিন্ট কোয়ালিটিও খুবই ভালো।</div>
+                  <div class="review-helpful">এই রিভিউটি কি সহায়ক ছিল? <button>👍 হ্যাঁ (৪২)</button><button>👎 না (২)</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="d-flex align-items-start gap-3">
+                <div class="reviewer-avatar" style="background:var(--parchment);color:var(--sage);">ত</div>
+                <div class="flex-1">
+                  <div class="d-flex align-items-center flex-wrap gap-2">
+                    <span class="reviewer-name">তাসনিম আক্তার</span>
+                    <span class="verified-badge"><i class="bi bi-patch-check-fill me-1"></i>যাচাইকৃত ক্রেতা</span>
+                  </div>
+                  <div class="reviewer-date">৩ এপ্রিল, ২০২৪</div>
+                  <div class="review-stars mt-1">★★★★★</div>
+                  <div class="review-text">আমি এই বইটি স্কুলে পড়েছিলাম, কিন্তু এতদিন পর আবার পড়ে নতুনভাবে উপলব্ধি করলাম। পদ্মার চরিত্রগুলো এতটাই জীবন্ত যে পড়তে পড়তে মনে হয় ঐ নদীর পাড়েই দাঁড়িয়ে আছি। পাঠশালার ডেলিভারি সার্ভিসও অসাধারণ।</div>
+                  <div class="review-helpful">এই রিভিউটি কি সহায়ক ছিল? <button>👍 হ্যাঁ (২৮)</button><button>👎 না (১)</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="d-flex align-items-start gap-3">
+                <div class="reviewer-avatar" style="background:var(--parchment);color:var(--navy);">স</div>
+                <div class="flex-1">
+                  <div class="d-flex align-items-center flex-wrap gap-2">
+                    <span class="reviewer-name">সাইফুল হাসান</span>
+                  </div>
+                  <div class="reviewer-date">১৮ মার্চ, ২০২৪</div>
+                  <div class="review-stars mt-1">★★★★☆</div>
+                  <div class="review-text">চমৎকার উপন্যাস, তবে পেপারের মান আরেকটু ভালো হলে ভালো হতো। বইয়ের বিষয়বস্তু অনবদ্য — মানিক বাবুর কলমের জাদু অনুভব করা যায় প্রতিটি পাতায়।</div>
+                  <div class="review-helpful">এই রিভিউটি কি সহায়ক ছিল? <button>👍 হ্যাঁ (১৫)</button><button>👎 না (৩)</button></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Write Review -->
+            <div id="reviewForm" class="review-card" style="background:var(--parchment);">
+              <div class="mm-col-head" style="color:var(--ink); border-bottom:1.5px solid var(--border); padding-bottom:10px; margin-bottom:16px; font-size:14px; font-weight:700;"><i class="bi bi-pencil-square me-1" style="color:var(--rust);"></i> আপনার রিভিউ লিখুন</div>
+              <div class="mb-3">
+                <label style="font-size:13.5px; font-weight:600; margin-bottom:6px; display:block;">রেটিং দিন:</label>
+                <div id="starRating" style="font-size:28px; cursor:pointer; color:var(--border);">
+                  <span onclick="setRating(1)" class="star">★</span>
+                  <span onclick="setRating(2)" class="star">★</span>
+                  <span onclick="setRating(3)" class="star">★</span>
+                  <span onclick="setRating(4)" class="star">★</span>
+                  <span onclick="setRating(5)" class="star">★</span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label style="font-size:13.5px; font-weight:600; margin-bottom:6px; display:block;">নাম:</label>
+                <input type="text" style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:9px 14px;font-size:14px;font-family:inherit;outline:none;background:#fff;" placeholder="আপনার নাম লিখুন">
+              </div>
+              <div class="mb-3">
+                <label style="font-size:13.5px; font-weight:600; margin-bottom:6px; display:block;">রিভিউ:</label>
+                <textarea style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none;resize:vertical;min-height:100px;background:#fff;" placeholder="বইটি সম্পর্কে আপনার মতামত শেয়ার করুন..."></textarea>
+              </div>
+              <button style="background:var(--rust);color:#fff;border:none;border-radius:7px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;"><i class="bi bi-send me-1"></i>রিভিউ জমা দিন</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Author -->
+      <div class="tab-pane fade" id="author">
+        <div class="row align-items-start g-4">
+          <div class="col-auto">
+            <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--rust),var(--rust-dk));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#fff;border:4px solid var(--border);">মা</div>
+          </div>
+          <div class="col">
+            <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:4px;">মানিক বন্দ্যোপাধ্যায়</h3>
+            <div style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">জন্ম: ১৯০৮ · মৃত্যু: ১৯৫৬ · বাংলা কথাসাহিত্যিক</div>
+            <p style="font-size:14.5px;color:#3a3228;line-height:1.85;">মানিক বন্দ্যোপাধ্যায় (১৯ মে ১৯০৮ — ৩ ডিসেম্বর ১৯৫৬) ছিলেন একজন বিশিষ্ট বাংলা কথাসাহিত্যিক। তাঁর প্রকৃত নাম প্রবোধকুমার বন্দ্যোপাধ্যায়। তিনি মার্কসবাদী দৃষ্টিভঙ্গিতে সমাজের নিম্নবর্গের মানুষদের জীবনচিত্র তাঁর রচনায় তুলে ধরেছেন।</p>
+            <p style="font-size:14.5px;color:#3a3228;line-height:1.85;">তাঁর উল্লেখযোগ্য রচনাগুলোর মধ্যে "পদ্মা নদীর মাঝি", "পুতুলনাচের ইতিকথা", "দিবারাত্রির কাব্য", "শহরতলী" প্রভৃতি বিশেষভাবে উল্লেখযোগ্য।</p>
+            <a href="#" style="color:var(--rust);font-size:14px;font-weight:600;text-decoration:none;"><i class="bi bi-book me-1"></i>এই লেখকের সব বই দেখুন →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Related Books -->
+  <div class="mt-5 pt-3" style="border-top:1px solid var(--border);">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div class="section-head-sm">
+        <div class="section-eyebrow-sm">একই ধরনের</div>
+        <h2 class="section-title-sm">আপনার পছন্দ হতে পারে</h2>
+      </div>
+      <a href="#" style="color:var(--rust);font-size:13.5px;font-weight:600;text-decoration:none;">সব দেখুন <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover-sm bc-navy"><span class="book-badge">বেস্টসেলার</span><div class="book-title-on-cover">শেষের কবিতা</div></div>
+          <div class="book-body-sm">
+            <div class="book-genre-sm">উপন্যাস</div>
+            <div class="book-name-sm">শেষের কবিতা</div>
+            <div class="book-author-sm">রবীন্দ্রনাথ ঠাকুর</div>
+            <div class="book-price-sm">৳ ৩২০</div>
+            <button class="btn-cart-sm"><i class="bi bi-bag-plus"></i> কার্টে</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover-sm bc-sage"><span class="book-badge">ছাড়</span><div class="book-title-on-cover">আগুনের পরশমণি</div></div>
+          <div class="book-body-sm">
+            <div class="book-genre-sm">মুক্তিযুদ্ধ</div>
+            <div class="book-name-sm">আগুনের পরশমণি</div>
+            <div class="book-author-sm">হুমায়ূন আহমেদ</div>
+            <div class="book-price-sm">৳ ২১০ <del>৳ ৩০০</del></div>
+            <button class="btn-cart-sm"><i class="bi bi-bag-plus"></i> কার্টে</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover-sm bc-teal"><span class="book-badge new">নতুন</span><div class="book-title-on-cover">লালসালু</div></div>
+          <div class="book-body-sm">
+            <div class="book-genre-sm">উপন্যাস</div>
+            <div class="book-name-sm">লালসালু</div>
+            <div class="book-author-sm">সৈয়দ ওয়ালীউল্লাহ</div>
+            <div class="book-price-sm">৳ ২৪০</div>
+            <button class="btn-cart-sm"><i class="bi bi-bag-plus"></i> কার্টে</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="book-card">
+          <div class="book-cover-sm bc-plum"><div class="book-title-on-cover">কালো বরফ</div></div>
+          <div class="book-body-sm">
+            <div class="book-genre-sm">উপন্যাস</div>
+            <div class="book-name-sm">কালো বরফ</div>
+            <div class="book-author-sm">মাহমুদুল হক</div>
+            <div class="book-price-sm">৳ ৩৫০</div>
+            <button class="btn-cart-sm"><i class="bi bi-bag-plus"></i> কার্টে</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer mini -->
+<div class="footer-mini text-center mt-5">
+  <div class="container">
+    <div style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;margin-bottom:10px;">পাঠ<span style="color:var(--rust);">শালা</span></div>
+    <a href="#">প্রাইভেসি পলিসি</a>
+    <a href="#">রিটার্ন পলিসি</a>
+    <a href="#">শর্তাবলী</a>
+    <a href="#">যোগাযোগ</a>
+    <div class="mt-3">© ২০২৪ পাঠশালা। সর্বস্বত্ব সংরক্ষিত।</div>
+  </div>
+</div>
+
+<!-- Cart Toast -->
+<div id="cartToast" style="position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:10px;font-size:14px;display:none;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.25);z-index:9999;max-width:280px;border-left:4px solid var(--rust);">
+  <i class="bi bi-bag-check-fill" style="font-size:20px;color:var(--gold);"></i>
+  <div><div style="font-weight:600;margin-bottom:2px;">কার্টে যোগ হয়েছে!</div><div style="font-size:12px;color:#a09080;">পদ্মা নদীর মাঝি · ১টি</div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function changeQty(d) {
+    const el = document.getElementById('qty');
+    let v = parseInt(el.value) + d;
+    if (v < 1) v = 1;
+    if (v > 20) v = 20;
+    el.value = v;
+  }
+
+  function addToCart(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-check-lg"></i> যোগ হয়েছে!';
+    btn.style.background = 'var(--sage)';
+    const toast = document.getElementById('cartToast');
+    toast.style.display = 'flex';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+      toast.style.display = 'none';
+    }, 2500);
+  }
+
+  function toggleWish() {
+    const btn = document.getElementById('wishBtn');
+    const icon = document.getElementById('wishIcon');
+    btn.classList.toggle('active');
+    icon.className = btn.classList.contains('active') ? 'bi bi-heart-fill' : 'bi bi-heart';
+  }
+
+  let expanded = false;
+  function toggleReadMore() {
+    const el = document.getElementById('descText');
+    const btn = document.getElementById('readMoreBtn');
+    expanded = !expanded;
+    el.style.maxHeight = expanded ? '1000px' : '220px';
+    btn.innerHTML = expanded
+      ? '<i class="bi bi-chevron-up me-1"></i> সংক্ষেপ করুন'
+      : '<i class="bi bi-chevron-down me-1"></i> আরো পড়ুন';
+  }
+
+  function selectEdition(btn) {
+    document.querySelectorAll('.edition-btn').forEach(b => {
+      b.style.borderColor = 'var(--border)';
+      b.style.color = 'var(--muted)';
+    });
+    btn.style.borderColor = 'var(--rust)';
+    btn.style.color = 'var(--rust)';
+  }
+
+  let currentRating = 0;
+  function setRating(n) {
+    currentRating = n;
+    document.querySelectorAll('.star').forEach((s, i) => {
+      s.style.color = i < n ? 'var(--gold)' : 'var(--border)';
+    });
+  }
+</script>
+</body>
+</html>
